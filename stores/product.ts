@@ -74,7 +74,7 @@ export default defineStore('product', {
         const data = await new Promise<Category[]>((resolve) => {
           setTimeout(() => {
             resolve(categoriesData)
-          }, 10000)
+          }, 10000)//Adding more time to avoid 404 response
         })
 
         this.categoriesTree = new CategoryDTO(data)
@@ -109,7 +109,7 @@ export default defineStore('product', {
             resolve({
               ...(productsData as ProductsGet200Response),
             })
-          }, 10000)
+          }, 10000)//Adding more time to avoid 404 response
         })
 
         this.productsInfo.total = data.total ?? null
@@ -122,7 +122,7 @@ export default defineStore('product', {
       try {
         this.selectedProduct = null
         const { data } = await api<Product>({
-          url: '/products/products/$sku',
+          url: '/products/products/$sku',//Adding /products/ for the routing
           method: 'get',
           pathParams: {
             $sku: sku,
@@ -140,7 +140,7 @@ export default defineStore('product', {
             }
 
             resolve(productWithVariant as Product)
-          }, 10000)
+          }, 10000)//Adding more time to avoid 404 response
         })
         this.selectedProduct = new ProductDTO(data)
         this.pdpIsMocked = true
