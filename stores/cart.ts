@@ -52,7 +52,7 @@ export default defineStore('cart', {
     async loadById(id: string): Promise<void> {
       try {
         const response = await api<Cart>({
-          url: `/carts/${id}`,
+          url: `/carts?cartId=${id}`,
           method: 'get',
         })
 
@@ -233,7 +233,7 @@ export default defineStore('cart', {
     async setAddress(address: Address): Promise<void> {
       try {
         await api<Cart>({
-          url: `/carts/${this.cart.id}`,
+          url: `Carts?cartId=${this.cart.id}`,
           method: 'put',
           data: {
             version: this.cart.version,
