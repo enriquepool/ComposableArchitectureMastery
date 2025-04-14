@@ -52,7 +52,7 @@ export default defineStore('cart', {
     async loadById(id: string): Promise<void> {
       try {
         const response = await api<Cart>({
-          url: `/carts?cartId=${id}`,
+          url: `/Cart?cartId=${id}`,
           method: 'get',
         })
 
@@ -79,7 +79,7 @@ export default defineStore('cart', {
 
       try {
         const response = await api<Cart>({
-          url: `/carts/${this.cart.id}`,
+          url: `/cart/${this.cart.id}`,
           method: 'put',
           data: {
             version: this.cart.version,
@@ -122,7 +122,7 @@ export default defineStore('cart', {
 
       try {
         const response = await api<Cart>({
-          url: `/carts/${this.cart.id}`,
+          url: `/cart/${this.cart.id}`,
           method: 'put',
           data: {
             version: this.cart.version,
@@ -148,7 +148,7 @@ export default defineStore('cart', {
     async addProductToCart(productSKU: string, quantity: number): Promise<void> {
       try {
         await api<Cart>({
-          url: `/carts/${this.cart.id}`,
+          url: `/cart/${this.cart.id}`,
           method: 'put',
           data: {
             version: this.cart.version,
@@ -233,7 +233,7 @@ export default defineStore('cart', {
     async setAddress(address: Address): Promise<void> {
       try {
         await api<Cart>({
-          url: `Carts?cartId=${this.cart.id}`,
+          url: `Cart?cartId=${this.cart.id}`,
           method: 'put',
           data: {
             version: this.cart.version,
@@ -261,7 +261,7 @@ export default defineStore('cart', {
     async placeOrder(): Promise<void> {
       try {
         const order = await api<Cart>({
-          url: `/carts/${this.cart.id}/order`,
+          url: `/Cart/${this.cart.id}/order`,
           method: 'post',
           data: {},
         })
@@ -307,7 +307,7 @@ export default defineStore('cart', {
 
     createPaymentSession(amount: number) {
       return api({
-        url: '/checkout',
+        url: 'Cart/checkout',
         method: 'post',
         params: {
           amount,
